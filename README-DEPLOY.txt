@@ -4,22 +4,29 @@
 - Bilingual English/Arabic educational web app.
 - Seat belt and child passenger safety learning sections.
 - Interactive pre-trip checklist and scored quiz.
-- AI assistant powered by Gemini 3.1 Flash-Lite through a Netlify Function.
+- AI assistant powered by Gemini through a Netlify Function.
 - API key is read only on the server from `GEMINI_API_KEY`; it is not embedded in browser code.
 
-## Deploy on Netlify
-1. Create a free Gemini API key at https://aistudio.google.com/app/apikey
-2. Keep the key private. Never paste it into `index.html`, public code, or a chat message.
-3. Upload/deploy the entire extracted project folder (not just `index.html`) to a Netlify site.
-4. In Netlify: Site configuration / Environment variables, add:
+## Project structure
+- `public/index.html`: website files published to visitors.
+- `netlify/functions/assistant.mjs`: private server-side AI function.
+- `netlify.toml`: Netlify deployment configuration.
+
+## Deploy on Netlify using GitHub
+1. Create a Gemini API key at https://aistudio.google.com/app/apikey
+2. Keep the key private. Never paste it into `index.html`, GitHub, or a chat message.
+3. Upload the complete project contents to a GitHub repository, keeping the `public` and `netlify` folders and `netlify.toml` at the repository root.
+4. In Netlify, choose Add new project > Import an existing project, connect GitHub, and select this repository.
+5. Keep the build command empty and publish directory as `public` (the `netlify.toml` file already sets this).
+6. Deploy the site.
+7. In the Netlify project, open Project configuration > Environment variables and add:
    - Key: `GEMINI_API_KEY`
    - Value: your Gemini API key
-   - Scope: Functions (or all scopes)
-5. Trigger a new deploy after saving the variable.
-6. Open the deployed website and test the AI Assistant page.
+8. Trigger a new deploy after saving the variable.
+9. Open the deployed website and test the AI Assistant page.
 
 ## Free-tier note
-Gemini API has a free tier for selected models, subject to model availability, quotas, rate limits, and Google's terms. Free access is not unlimited and may change. Check current pricing/limits:
+Gemini API free access, model availability, quotas, rate limits, and terms can change. Check current pricing and limits:
 https://ai.google.dev/gemini-api/docs/pricing
 
 ## Important
